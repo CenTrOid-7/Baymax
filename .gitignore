@@ -1,5 +1,5 @@
 .venv/
-data/
+data/raw/ptbxl/records100/
 __pycache__/
 *.ipynb_checkpoints
 .env
