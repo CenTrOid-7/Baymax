@@ -75,6 +75,7 @@ plt.xlim(0, 5)
 plt.grid(True, alpha=0.3)
 plt.show()
 
+
 lowcut = 0.5
 highcut = 40.0
 order = 4
@@ -122,4 +123,3 @@ x.grid(True, alpha =0.3)
 
 plt.tight_layout()
 plt.show()
-

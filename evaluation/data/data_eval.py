@@ -1,11 +1,11 @@
-
+2
 from pathlib import Path
 import ast
 import pandas as pd
 import numpy as np
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data" / "raw" / "ptbxl"
 
 DATABASE_PATH = DATA_DIR / "ptbxl_database.csv"
@@ -388,3 +388,4 @@ print(f"ECGs with multiple diagnostic classes: {len(multi_diag_class_ecgs)}")
 print(f"Missing waveform file pairs: {len(missing)}")
 
 print("\nMetadata evaluation completed.")
+
