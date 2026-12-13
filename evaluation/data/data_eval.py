@@ -311,27 +311,33 @@ print(
 # 11. Rhythm and form analysis
 # --------------------------------------------------
 
-print("\nRHYTHM DISTRIBUTION")
-print(
-    diagnostic_df["rhythm"].value_counts(dropna=False)
-)
+merged_df["rhythm"] = pd.to_numeric(merged_df["rhythm"], errors="coerce")
+merged_df["form"] = pd.to_numeric(merged_df["form"], errors="coerce")
 
-print("\nFORM DISTRIBUTION")
-print(
-    diagnostic_df["form"].value_counts(dropna=False)
-)
+rhythm_df = merged_df[merged_df["rhythm"] == 1].copy()
+form_df = merged_df[merged_df["form"] == 1].copy()
 
 rhythm_ecg_counts = (
-    merged_df.dropna(subset=["rhythm"])
-    [["ecg_id", "rhythm"]]
+    rhythm_df[["ecg_id", "scp_code"]]
     .drop_duplicates()
-    .groupby("rhythm")["ecg_id"]
+    .groupby("scp_code")["ecg_id"]
     .nunique()
     .sort_values(ascending=False)
 )
 
-print("\nDistinct ECGs per rhythm:")
+form_ecg_counts = (
+    form_df[["ecg_id", "scp_code"]]
+    .drop_duplicates()
+    .groupby("scp_code")["ecg_id"]
+    .nunique()
+    .sort_values(ascending=False)
+)
+
+print("\nDISTINCT ECGs PER RHYTHM CODE:")
 print(rhythm_ecg_counts)
+
+print("\nDISTINCT ECGs PER FORM CODE:")
+print(form_ecg_counts)
 
 
 # --------------------------------------------------
